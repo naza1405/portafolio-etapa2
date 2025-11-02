@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio de Documentos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main {
+      flex: 1;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #444;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 15px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    nav button:hover {
+      background: #666;
+    }
+    section {
+      display: none;
+      padding: 20px;
+    }
+    section.active {
+      display: block;
+    }
+    /* Layout documentos */
+    .documentos-layout {
+      display: flex;
+      gap: 20px;
+    }
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+    .sidebar h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    .filtros label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .documento {
+      border: 1px solid #ddd;
+      padding: 15px;
+      background: white;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .documento:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .mas {
+      font-size: 2em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+    /* Recientes */
+    .recientes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .recientes .documento {
+      flex: 0 0 250px;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #ddd;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: auto;
+    }
+    footer a {
+      color: #00acee;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: #1da1f2;
+    }
+    .footer-links {
+      margin-bottom: 8px;
+    }
+    .footer-info {
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<main>
+<header>
+  <h1>Mi Portafolio de Documentos</h1>
+  <p>Una colección organizada de mis trabajos y archivos</p>
+</header>
+
+<nav>
+  <button onclick="mostrarSeccion('presentacion')">Inicio</button>
+  <button onclick="mostrarSeccion('documentos')">Documentos</button>
+</nav>
+
+<!-- Sección 1 -->
+<section id="presentacion" class="active">
+  <h2>Últimos Documentos</h2>
+  <div class="recientes">
+    <div class="documento" onclick="verDetalle('doc1')">
+      <h3>Documento 1</h3>
+      <p>Fecha: 2025-08-10</p>
+    </div>
+    <div class="documento" onclick="verDetalle('doc2')">
+      <h3>Documento 2</h3>
+      <p>Fecha: 2025-08-05</p>
+    </div>
+    <div class="documento" onclick="verDetalle('doc3')">
+      <h3>Documento 3</h3>
+      <p>Fecha: 2025-07-20</p>
+    </div>
+    <div class="documento mas" onclick="mostrarSeccion('documentos')">
+      ...
+    </div>
+  </div>
+</section>
+
+<!-- Sección 2 -->
+<section id="documentos">
+  <h2>Todos los Documentos</h2>
+  
+  <div class="documentos-layout">
+    <!-- Sidebar de filtros -->
+    <aside class="sidebar">
+      <h3>Filtros</h3>
+      <div class="filtros">
+        <label><input type="checkbox" name="tipo" value="publicidad" onchange="filtrar()"> Publicidad</label>
+        <label><input type="checkbox" name="tipo" value="comercio" onchange="filtrar()"> Comercio</label>
+        <label><input type="checkbox" name="tipo" value="tareas" onchange="filtrar()"> Tareas</label>
+      </div>
+      <h3>Ordenar</h3>
+      <div class="filtros">
+        <label><input type="radio" name="orden" value="reciente" checked onchange="filtrar()"> Más reciente</label>
+        <label><input type="radio" name="orden" value="antiguo" onchange="filtrar()"> Más antiguo</label>
+      </div>
+    </aside>
+
+    <!-- Documentos -->
+    <div id="lista-documentos" class="grid">
+      <div class="documento" data-tipo="publicidad" data-fecha="2025-08-10" onclick="verDetalle('doc1')">
+        <h3>Documento 1</h3>
+        <p>Publicidad - 10/08/2025</p>
+      </div>
+      <div class="documento" data-tipo="comercio" data-fecha="2025-08-05" onclick="verDetalle('doc2')">
+        <h3>Documento 2</h3>
+        <p>Comercio - 05/08/2025</p>
+      </div>
+      <div class="documento" data-tipo="tareas" data-fecha="2025-07-20" onclick="verDetalle('doc3')">
+        <h3>Documento 3</h3>
+        <p>Tarea - 20/07/2025</p>
+      </div>
+      <div class="documento" data-tipo="publicidad" data-fecha="2025-06-15" onclick="verDetalle('doc4')">
+        <h3>Documento 4</h3>
+        <p>Publicidad - 15/06/2025</p>
+      </div>
+      <div class="documento" data-tipo="comercio" data-fecha="2025-06-01" onclick="verDetalle('doc5')">
+        <h3>Documento 5</h3>
+        <p>Comercio - 01/06/2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Detalle -->
+<section id="detalle">
+  <h2 id="titulo-detalle">Detalle del Documento</h2>
+  <img id="imagen-detalle" src="" alt="Captura del documento">
+  <p id="descripcion-detalle"></p>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="https://github.com/tuusuario" target="_blank">GitHub</a> |
+    <a href="mailto:tucorreo@gmail.com">Gmail</a>
+  </div>
+  <div class="footer-info">
+    <p>© 2025 - Nazareno Garrido | Contacto: +54 9 11 1234 5678</p>
+  </div>
+</footer>
+
+<script>
+  function mostrarSeccion(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
+  function verDetalle(docId) {
+    mostrarSeccion('detalle');
+    let titulo = document.getElementById("titulo-detalle");
+    let img = document.getElementById("imagen-detalle");
+    let desc = document.getElementById("descripcion-detalle");
+
+    if (docId === "doc1") {
+      titulo.innerText = "Documento 1";
+      img.src = "https://via.placeholder.com/600x400";
+      desc.innerText = "Este es un documento de publicidad creado en agosto 2025.";
+    } else if (docId === "doc2") {
+      titulo.innerText = "Documento 2";
+      img.src = "https://via.placeholder.com/600x400";
+      desc.innerText = "Documento relacionado con un comercio.";
+    } else if (docId === "doc3") {
+      titulo.innerText = "Documento 3";
+      img.src = "https://via.placeholder.com/600x400";
+      desc.innerText = "Este documento corresponde a una tarea académica.";
+    } else {
+      titulo.innerText = "Documento extra";
+      img.src = "https://via.placeholder.com/600x400";
+      desc.innerText = "Detalle de documento adicional.";
+    }
+  }
+
+  function filtrar() {
+    let seleccionados = Array.from(document.querySelectorAll("input[name='tipo']:checked")).map(cb => cb.value);
+    let orden = document.querySelector("input[name='orden']:checked").value;
+
+    let docs = document.querySelectorAll("#lista-documentos .documento");
+
+    docs.forEach(doc => {
+      let tipo = doc.dataset.tipo;
+      if (seleccionados.length === 0 || seleccionados.includes(tipo)) {
+        doc.style.display = "block";
+      } else {
+        doc.style.display = "none";
+      }
+    });
+
+    let lista = document.getElementById("lista-documentos");
+    let items = Array.from(docs).filter(doc => doc.style.display !== "none");
+    items.sort((a, b) => {
+      let fechaA = new Date(a.dataset.fecha);
+      let fechaB = new Date(b.dataset.fecha);
+      return orden === "reciente" ? fechaB - fechaA : fechaA - fechaB;
+    });
+    lista.innerHTML = "";
+    items.forEach(item => lista.appendChild(item));
+  }
+</script>
+
+</body>
+</html>
